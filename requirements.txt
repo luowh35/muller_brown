@@ -1,0 +1,6 @@
+numpy
+matplotlib
+jax
+equinox
+optax
+flowMC

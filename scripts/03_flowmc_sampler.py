@@ -19,13 +19,14 @@ from pathlib import Path
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = SCRIPT_DIR.parent
-REPO_ROOT = PROJECT_DIR.parents[1]
 OUTPUT_DIR = PROJECT_DIR / "outputs"
 OUTPUT_DIR.mkdir(exist_ok=True)
 os.environ.setdefault("MPLCONFIGDIR", str(OUTPUT_DIR / ".mplconfig"))
 
-# Prefer the local checkout over any globally installed flowMC package.
-sys.path.insert(0, str(REPO_ROOT / "flowMC" / "src"))
+# Optional: use a local flowMC checkout instead of an installed package.
+flowmc_src = os.environ.get("FLOWMC_SRC")
+if flowmc_src:
+    sys.path.insert(0, flowmc_src)
 
 try:
     import jax
@@ -37,7 +38,8 @@ except ModuleNotFoundError as exc:
     print(f"  {exc}")
     print()
     print("The NumPy baseline still works. To run this script, install the")
-    print("flowMC dependencies in an environment with JAX, then rerun:")
+    print("flowMC dependencies in an environment with JAX, or set FLOWMC_SRC")
+    print("to a local flowMC checkout, then rerun:")
     print("  python3 scripts/03_flowmc_sampler.py")
     raise SystemExit(0)
 

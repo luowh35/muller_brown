@@ -29,13 +29,21 @@ optax
 flowMC
 ```
 
-The script uses the local checkout at:
+Install the Python dependencies with:
 
-```text
-/home/luowh/workspace/phD/flowMC/src
+```bash
+python3 -m pip install -r requirements.txt
 ```
 
-Run the flowMC script inside the JAX/flowMC environment, for example:
+By default, `scripts/03_flowmc_sampler.py` imports the installed `flowMC`
+package. To use a local flowMC checkout instead, set `FLOWMC_SRC` to its `src`
+directory:
+
+```bash
+export FLOWMC_SRC=/path/to/flowMC/src
+```
+
+Then run the flowMC script inside the JAX/flowMC environment, for example:
 
 ```bash
 conda run -n flowmc-toy python scripts/03_flowmc_sampler.py --all
@@ -95,7 +103,7 @@ Generated `.png`, `.npz`, and `.csv` files.
 
 ## Run
 
-From `/home/luowh/workspace/phD/toy_models/muller_brown_flow`:
+From this directory:
 
 ```bash
 python3 scripts/01_plot_potential.py

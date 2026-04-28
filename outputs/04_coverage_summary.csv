@@ -1,0 +1,2 @@
+name,n_samples,n_chains,beta,initial_state,acceptance_rate,local_acceptance,global_acceptance,frac_reactant,frac_intermediate,frac_product,frac_transition_proxy,frac_outside_named_basins,basin_transitions,basin_transitions_per_1000,rc_std,rc_occupied_bins,rc_autocorr_lag100
+02_local_mcmc_samples.npz,30000.0,1.0,0.05,,0.7749333333333334,,,0.3733666666666667,0.0711,0.020433333333333335,0.0153,0.5351,22.0,0.7333333333333334,0.7931416795380267,30.0,0.9363872702280406
